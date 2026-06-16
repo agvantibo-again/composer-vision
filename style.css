@@ -1,0 +1,136 @@
+
+html body {
+  margin: 0;
+  font-family: monospace;
+  --accent-color: #c9a9a6;
+  --left-panel-width: 400px;
+  --splitter-width: 1rem;
+  --ui-outline-color: #ddd;
+  --footer-height: 1rem;
+  --footer-border-thickness: 3px;
+}
+
+#deleteme-bigbox {
+  height: 200vh;
+}
+
+footer {
+  height: var(--footer-height);
+  border-style: solid;
+  border-width: var(--footer-border-thickness);
+  border-color: var(--ui-outline-color);
+}
+
+#container {
+  margin: 0;
+  display: flex;
+  height: calc(100vh - var(--footer-height) - 2 * var(--footer-border-thickness));
+  width: 100%;
+  overflow: hidden;
+  flex-direction: row;
+}
+
+#toolbelt {
+  margin: 0.1em;
+  padding: 0.5em;
+  background-color: rgba(0, 0, 0, 10);
+  display: flex;
+}
+#toolbelt p {
+  display: inline;
+  font-size: 1.8em;
+  text-align: center;
+  margin: auto auto;
+}
+
+#toolbelt button {
+  margin: 1em 0.5em;
+}
+
+.panel {
+  overflow: auto;
+  min-width: 120px;
+  flex: 1;
+}
+
+#splitter {
+  width: var(--splitter-width);
+  background: var(--ui-outline-color);
+  cursor: col-resize;
+  user-select: none;
+}
+
+.panel details {
+  /* border-radius: 1em; */
+  border: 2px solid var(--ui-outline-color);
+  padding: 0.6em;
+  margin: 0.7em;
+}
+
+.panel ul {
+  list-style: none;
+  padding: 1em;
+}
+
+.panel > * {
+  background-image: linear-gradient(
+    45deg,
+    rgba(0,0,0,0.5) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(0,0,0,0.5) 50%,
+      rgba(0,0,0,0.5) 75%,
+      transparent 75%,
+      transparent
+  );
+  background-size: 30px 30px;
+}
+
+.panel .aspect {
+  border-radius 1em;
+  border: 2px dotted var(--ui-outline-color);
+  padding: 1em;
+}
+
+.panel .title {
+  color: var(--accent-color);
+}
+.inline {
+  display: inline;
+}
+
+#leftPanel {
+  flex-basis: var(--left-panel-width);
+  button {
+    height: 3em;
+  }
+}
+#rightPanel { flex-basis: calc(100% - var(--left-panel-width) - var(--splitter-width))}
+
+@media (max-width: 600px) {
+  #container {
+    flex-direction: column;
+  }
+  .panel {
+    flex-basis: 50%;
+  }
+  #splitter {
+    pointer-events: none;
+    width: 100%;
+    height: var(--splitter-width);
+  }
+}
+
+button {
+  aspect-ratio: 1 / 1;
+}
+
+.flex {
+  display: flex;
+}
+.relative {
+  position: relative;
+}
+.to-right {
+  margin-left: auto;
+}
