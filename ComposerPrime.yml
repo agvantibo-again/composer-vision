@@ -1,0 +1,373 @@
+---
+virtues:
+  exogrit:
+    description: >-
+      Your form is your tool. What cannot be willed over wit can be bent
+      or broken underpaw.
+    reqDesc: >-
+      Cannot utilize [self_buff], [solo], [selective], or [buff]. Scale must
+      include range 1 and/or MERCURIA.
+    isRequired: ###For exogrit isRequired: Must have one or more of: mercuria, scale 0-1, scale 0-3
+      facets:
+      - mercuria
+      scale:
+      - 0-1
+      - 0-3
+    isProhibited:
+      augmentation:
+        aspects:
+        - self_buff
+        - solo
+        - selective
+        - buff
+  shadelust:
+    description: >-
+      Ebonbound, you dance with darkness, or find cause to flight, yet
+      grace is your blade as you stride through a fight.
+    reqDesc: MUST utilize an ENHANCEMENT aspect. Cannot use SYNCHRONICITY aspects.
+    isRequired:
+      facets:
+      - enhancement
+    isProhibited:
+      facets:
+      - synchronicity
+  neocognition:
+    description: You posit that all can be grasped, if one simply has the right neocipher.
+    reqDesc: Cannot use scale ranges which include 0. Can still use [solo] to achieve
+      range 0.
+    isProhibited:
+      scale:
+      - 0-1
+      - 0-3
+  wardbloom:
+    description: Fret not over what ails the feeble; you remain stalwart with your purpose own.
+    reqDesc: Cannot use PRESSURE aspects, [fated], or ENHANCEMENT aspects besides [avenger].
+    isProhibited:
+      facets:
+      - pressure
+      aspects:
+        augmentation:
+        - fated
+        - focus
+        - opportunistic
+        - flanking
+        - powerful
+  paralleloquence:
+    description: You weave diction within reason, and reason without friction.
+    reqDesc: Must utilize [anodyne]. Cannot utilize MERCURIA aspects.
+    isRequired:
+      aspects:
+        augmentation:
+        - anodyne
+    isProhibited:
+      facets:
+      - mercuria
+  chronacumen:
+    description: Often, you find yourself time enough to thrive along its passage
+      - never a beat nor window missed.
+    reqDesc: Must utilize a SYNCHRONICITY and BOON aspect.
+    isRequired:
+      facets:
+      - synchronicity
+      - boon
+  aethertune:
+    description: >-
+      From strings which bind the cosmos, to keys that link distant planes.
+      You are the conductor, as it's for you they all play.
+    reqDesc: Must utilize an AUGMENTATION aspect.
+    isRequired:
+      facets:
+      - augmentation
+facets:
+- augmentation
+- synchronicity
+- pressure
+- enhancement
+- mercuria
+- boon
+- malus
+scale:
+  0-1:
+    cost: 0
+  2-2:
+    cost: 0
+  1-2:
+    cost: 1
+  0-3:
+    cost: 2
+  2-5:
+    cost: 2
+  1-6:
+    cost: 3
+aspects:
+  augmentation:
+    anodyne:
+      cost: -1
+      isStackable: no
+      description: >-
+        cannot remove fidelity, but still requires an attack roll to apply
+        aspects. Cannot apply PRESSURE aspects.
+      incompatibleWith:
+        facets:
+        - pressure
+    buff:
+      cost: 0
+      isStackable: no
+      description: Only affects allies or self. Does not require roll to apply aspects.
+      incompatibleWith:
+        facets:
+        - enhancement
+    self_buff:
+      cost: 1
+      isStackable: no
+      description: >-
+        Applies buff aspects to self instead of target. Incompatible with
+        [selective].
+      incompatibleWith:
+        aspects:
+          augmentation:
+          - selective
+    selective:
+      cost: 1
+      isStackable: no
+      description: >-
+        Does not affect allies. If also has [buff] aspect, does not affect
+        adversaries INSTEAD. Incompatible with [self_buff].
+      incompatibleWith:
+        aspects:
+          augmentation:
+          - self_buff
+    chain:
+      cost: 1
+      isStackable: yes
+      description: >-
+        STACKABLE. On successful roll, repeats ability with same scale to new target,
+        but originating from position of initial target, up to x times.
+    burst:
+      cost: 1
+      isStackable: no
+      description: Affects all targets on target cell.
+    fated:
+      cost: 2
+      isStackable: no
+      description: >-
+        Forgoes attack roll and fidelity removal to guarantee application
+        of all other ability aspects.
+    blast:
+      cost: 2
+      isStackable: no
+      description: Only affects allies or self. Does not require roll to apply aspects.
+    area:
+      cost: 2
+      isStackable: no
+      description: Affects ALL targets within scale.
+    remote:
+      cost: 2
+      isStackable: yes
+      description: >-
+        STACKABLE. Create an entity within 0-1 scale. This entity acts after your turn end, and can EITHER
+        move up to your max tempo OR attack using the scale and other aspects of this ability. Entity has x fidelity.
+        Cannot create more than 3 entities across ALL your abilities that share [remote].
+  synchronicity:
+    solo:
+      cost: -1
+      isStackable: no
+      description: Sets scale of ability to 0, and can only affect self.
+    reactive:
+      cost: -1
+      isStackable: no
+      description: Cannot be activated during your own turn.
+      incompatibleWith:
+        aspects:
+          augmentation:
+          - overwatch
+    overwatch:
+      cost: 0
+      isStackable: no
+      description: >-
+        End turn. Ability will be activated if an adversary enters a cell
+        within Scale. If skill has [buff], will activate on allies instead.
+      incompatibleWith:
+        aspects:
+          augmentation:
+          - reactive
+    off-beat: 
+        cost: 0
+        isStackable: no
+        description: ability costs -1 msr on even rounds, but cannot be used on odd rounds.
+    ruse:
+        cost: 0
+        isStackable: no
+        description: >-
+          Choose a cell within scale. Deploy a mark that will cast ability on mark's location
+          when this cell is entered by a combatant OR targetted by an ability. Trigger is affected appropriately by [selective].
+          Can target occupied cells, but will not automatically trigger.
+    duet:
+        cost: 1
+        isStackable: no
+        description: if this ability is used on an ally and does not already affect self, also apply aspects to self.
+    motivate:
+        cost: 1
+        isStackable: no
+        description: Targets of this ability can use one additional ability of their choosing. Cannot stack.
+    command:
+        cost: 2
+        isStackable: no
+        description: Targets of this ability may IMMEDIATELY use an ability of their choosing.
+  pressure:
+    envenom:
+        cost: 1
+        isStackable: yes
+        description: >-
+          STACKABLE. Delayed damage. Targets lose x fidelity at the beginning
+          of YOUR turn next round, then all stacks are removed. Can be cured by any source of healing or an antidote.
+    hemorrhage:
+        cost: 1
+        isStackable: yes
+        description: >-
+          STACKABLE. Target loses 1 fidelity when moving, or when moved to a new cell.
+          Cannot lose more than 1 fidelity per movement instance. Reduced by 1 at the end of their turn,
+          or through an appropriate medical item.
+    jolt:
+        cost: 1
+        isStackable: no
+        description: >-
+          Targets lose 1 fidelity upon their ability use.
+          Removed at the end of their turn.
+    enkindle:
+        cost: 2
+        isStackable: no
+        description: >-
+          Targets lose 1 fidelity at the end of THEIR turn. Can be cured by spending
+          a turn action to put out the flames, either by victim or an ally within 0-1 scale, or an
+          applicable narrative event. Does not extinguish on its own. Spreads to other targets on
+          the same cell at the end of their turn if not extinguished.
+  enhancement:
+    focus:
+        cost: 1
+        isStackable: no
+        description: roll additional die if used against the last adversary targetted by you or a teammate.
+    opportunistic:
+        cost: 1
+        isStackable: no
+        description: roll additional die if target has 2 or more unique negative (pressure or malus) aspects.
+    flanking:
+        cost: 1
+        isStackable: no
+        description: roll additional die if used behind target, or if another ally is behind target.
+    avenger:
+        cost: 1
+        isStackable: no
+        description: roll additional die if target removed fidelity from an ally last turn.
+    powerful:
+        cost: 2
+        isStackable: no
+        description: roll additional die.
+  mercuria:
+    return:
+        cost: 1
+        isStackable: no
+        description: >-
+          At turn start, mark current cell. You may return to this cell at the end of your turn AFTER
+          using this ability and resolving rolls.
+    shift:
+        cost: 1
+        isStackable: yes
+        description: STACKABLE. Move up to x tiles AFTER resolving roll.
+    assault:
+        cost: 1
+        isStackable: no
+        description: Move to tile adjacent to target on the closest side to you before resolving rolls.
+    displace:
+        cost: 1
+        isStackable: yes
+        description: >-
+          STACKABLE. Affected targets get moved x cells in a random direction. (Standard convention:
+          if last die rolled 0-2, move left. If last die rolled 3-5, move right.)
+    knockback:
+        cost: 1
+        isStackable: yes
+        description: STACKABLE. Affected targets are moved x cells away from you.
+    pull:
+        cost: 1
+        isStackable: yes
+        description: STACKABLE. Affected targets are pulled x cells towards you.
+    vault:
+        cost: 1
+        isStackable: no
+        description: >-
+          On successful roll, OR ability has [fated] or [buff], move to the
+          cell on the opposite side of the target, with respect to you.
+    blink:
+        cost: 2
+        isStackable: no
+        description: >-
+          Teleport to selected cell before resolving remainder of ability.
+          Can position anywhere in cell (in front of or behind any target within it).
+  boon:
+    restore:
+        cost: 1
+        isStackable: yes
+        description: STACKABLE. Remove x aspect(s) of your choosing from targets.
+    parry:
+        cost: 1
+        isStackable: no
+        description: You may retaliate with a MOTIF of your choosing upon successfully defending against an ability.
+    hasten:
+        cost: 1
+        isStackable: yes
+        description: STACKABLE. Apply x bonus tempo to targets. Removed at the end of targets' turn.
+    dodge:
+        cost: 2
+        isStackable: no
+        description: Automatically avoid next hostile ability used against you. 
+    heal:
+        cost: 2
+        isStackable: no
+        description: Restore 1 fidelity to targets.
+    barrier:
+        cost: 2
+        isStackable: yes
+        description: >-
+          STACKABLE. Apply x temporary fidelity to target which lasts until removed, or end of Antiphony.
+          A target cannot have more than 2 temporary fidelity from [barrier].
+  malus:
+    vulnerable:
+        cost: 1
+        isStackable: no
+        description: >-
+          Applies [vulnerable] to targets. Next fidelity loss received by
+          target will consume [vulnerable] to remove an additional fidelity.
+    disorient:
+        cost: 1
+        isStackable: no
+        description: >-
+          Target's ability scale is reduced to the minimum end of its range. Removed at end of target's turn.
+    silence:
+        cost: 1
+        isStackable: no
+        description: Target can only use motifs. Removed at end of target's turn.
+    pin:
+        cost: 2
+        isStackable: no
+        description: Target tempo is reduced to 0. Target can still use abilities. Removed at end of target's turn.
+    fear:
+        cost: 2
+        isStackable: no
+        description: >-
+          Targets must spend all tempo to move as far as possible away from [fear] source at the beginning of their turn.
+          Removed at end of targets' turn.
+    lure:
+        cost: 2
+        isStackable: no
+        description: >-
+          Targets must spend all tempo to move as close as possible towards lure source at the beginning of their turn.
+          Removed at end of targets' turn.
+    pacify:
+        cost: 2
+        isStackable: no
+        description: Targets cannot use abilities that reduce fidelity or apply PRESSURE effects.
+    disable:
+        cost: 3
+        isStackable: no
+        description: Targets cannot move or use abilities for one turn. Removed at end of targets' turn.

@@ -72,6 +72,10 @@ footer {
   padding: 1em;
 }
 
+.panel svg {
+  margin: 0.4em;
+}
+
 .panel > * {
   background-image: linear-gradient(
     45deg,
@@ -133,4 +137,8 @@ button {
 }
 .to-right {
   margin-left: auto;
+}
+.vcenter {
+  align-items: center;
+  justify-content: center;
 }
