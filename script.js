@@ -41,8 +41,8 @@ function insertAspect(targetUL, name, details) {
 
     const incompats = [...enemyFacets, ...enemyAspects].join(', ');
 
-    const incompatibilityText = incompats ? `<p class="stats">Incompatible with <b class="header title">${incompats}</b>.<p>` : 'Unicompatible';
-    const stackabilityText = details.isStackable === "yes" ? '<h2 class="header inline"><i class="fa-solid fa-cubes"></i></h2>' : '';
+    const incompatibilityText = incompats ? `<p class="stats">Incompatible with <b class="header title">${incompats}</b>.<p>` : '<p class=stats title="No limitations to compatibility">Unicompatible</p>';
+    const stackabilityText = details.isStackable === "yes" ? '<h2 title="STACKABLE" class="header inline"><i class="fa-solid fa-cubes"></i></h2>' : '';
     li.innerHTML = `
     <li class="aspect">
     <div class="flex relative">

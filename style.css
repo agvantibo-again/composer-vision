@@ -1,13 +1,17 @@
 
-html body {
-  margin: 0;
-  font-family: monospace;
+:root {
+  color-scheme: light dark;
   --accent-color: #c9a9a6;
   --left-panel-width: 400px;
   --splitter-width: 1rem;
   --ui-outline-color: #ddd;
   --footer-height: 1rem;
   --footer-border-thickness: 3px;
+}
+
+html body {
+  margin: 0;
+  font-family: monospace;
 }
 
 #deleteme-bigbox {
@@ -33,7 +37,7 @@ footer {
 #toolbelt {
   margin: 0.1em;
   padding: 0.5em;
-  background-color: rgba(0, 0, 0, 10);
+  background-color: rgba(0, 0, 0, 0.3);
   display: flex;
 }
 #toolbelt p {
@@ -69,11 +73,29 @@ footer {
 
 .panel ul {
   list-style: none;
+}
+
+#leftPanel ul {
   padding: 1em;
+}
+
+#rightPanel ul {
+  padding-left: 0;
+  margin-left: 0.3em;
+}
+
+#rightPanel ul > * {
+  display: inline;
+  font-weight: 800;
+  border: 2px dotted var(--ui-outline-color)
 }
 
 .panel svg {
   margin: 0.4em;
+}
+
+.cost {
+  margin-left: 0.4em;
 }
 
 .panel > * {
@@ -88,7 +110,37 @@ footer {
       transparent
   );
   background-size: 30px 30px;
+  background-clip: padding-box;
 }
+
+#motif-container {
+  display: flex;
+  flex-direction: left;
+  margin: 0.7em;
+}
+
+.motif {
+  padding: 0.4em;
+  border-style: double;
+  border-color: var(--ui-outline-color);
+}
+
+.reacher {
+  display: flex;
+  align-items: center;
+}
+
+.reach {
+  height: 0.8em;
+  width: 0.8em;
+  margin: 0.4em;
+  border: solid;
+}
+
+.reach.yes {
+  background-color: var(--ui-outline-color);
+}
+
 
 .panel .aspect {
   border-radius 1em;
@@ -98,9 +150,6 @@ footer {
 
 .panel .title {
   color: var(--accent-color);
-}
-.inline {
-  display: inline;
 }
 
 #leftPanel {
@@ -142,3 +191,7 @@ button {
   align-items: center;
   justify-content: center;
 }
+.inline {
+  display: inline;
+}
+
